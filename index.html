@@ -436,6 +436,154 @@
       color: var(--primary);
       text-decoration: none;
     }
+
+    /* Mobile: let grid columns shrink so the page never scrolls sideways */
+    .layout-grid > * {
+      min-width: 0;
+    }
+
+    .meta-item code,
+    .policy-content code {
+      word-break: break-all;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+      th, td {
+        padding: 10px 12px;
+      }
+    }
+
+    /* App showcase: video + screenshots */
+    .showcase {
+      margin-bottom: 48px;
+    }
+
+    .showcase-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .showcase-head h2 {
+      margin-bottom: 4px;
+    }
+
+    .showcase-head p {
+      margin-bottom: 0;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, #3B82F6, #6366F1);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px var(--primary-glow);
+      transition: transform 0.15s ease;
+    }
+
+    .play-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .free-tag {
+      background: #A3E635;
+      color: #0B1224;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Privacy-friendly video: nothing loads from YouTube until the visitor clicks play */
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #000;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .video-frame button {
+      all: unset;
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+    }
+
+    .video-frame img,
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    .video-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 84px;
+      height: 84px;
+      margin: -42px 0 0 -42px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .video-frame button:hover .video-play,
+    .video-frame button:focus-visible .video-play {
+      transform: scale(1.08);
+      background: #3B82F6;
+    }
+
+    .video-note {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin: 10px 0 0;
+    }
+
+    .shots {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 22px 2px 8px;
+    }
+
+    .shots img {
+      flex: 0 0 auto;
+      width: 190px;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      scroll-snap-align: start;
+    }
   </style>
 </head>
 <body>
@@ -472,7 +620,39 @@
         <span class="meta-item"><strong>Application:</strong> Smart Budget (<code>com.dravidsajin.smartbudget</code>)</span>
         <span class="meta-item"><strong>Developer:</strong> Dravid Sajin</span>
         <span class="meta-item"><strong>Effective Date:</strong> October 27, 2026</span>
-        <span class="meta-item"><strong>Version:</strong> 3.0.0</span>
+        <span class="meta-item"><strong>Last Updated:</strong> November 28, 2026</span>
+        <span class="meta-item"><strong>Version:</strong> 3.0.4</span>
+      </div>
+    </section>
+
+    <!-- App Showcase -->
+    <section class="showcase" aria-labelledby="showcase-title">
+      <div class="showcase-head">
+        <div>
+          <h2 id="showcase-title">See Smart Budget in Action</h2>
+          <p>A quick look at the app this policy covers.</p>
+        </div>
+        <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.dravidsajin.smartbudget" target="_blank" rel="noopener noreferrer">
+          Download on Google Play <span class="free-tag">FREE</span>
+        </a>
+      </div>
+
+      <div class="video-frame" id="videoFrame">
+        <button type="button" onclick="loadVideo()" aria-label="Play the Smart Budget video">
+          <img src="assets/video-poster.jpg" alt="Smart Budget app video preview" loading="lazy">
+          <span class="video-play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#FFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+      <p class="video-note">The video is hosted on YouTube and loads only when you press play (privacy-enhanced mode). <a href="https://youtu.be/YQEbkqaeKJc" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Watch on YouTube</a></p>
+
+      <div class="shots" aria-label="App screenshots">
+        <img src="assets/screens/01-dashboard.jpg" alt="Dashboard with 50/30/20 overview" loading="lazy">
+        <img src="assets/screens/02-safe-to-spend.jpg" alt="Safe-to-Spend budget breakdown" loading="lazy">
+        <img src="assets/screens/03-add-transaction.jpg" alt="Add transaction screen" loading="lazy">
+        <img src="assets/screens/04-insights.jpg" alt="Insights and spending trends" loading="lazy">
+        <img src="assets/screens/05-savings-goals.jpg" alt="Savings goals" loading="lazy">
+        <img src="assets/screens/06-subscriptions.jpg" alt="Subscriptions tracker" loading="lazy">
+        <img src="assets/screens/07-widgets-security.jpg" alt="Home-screen widgets and security" loading="lazy">
       </div>
     </section>
 
@@ -487,7 +667,7 @@
             <li><a class="toc-link" href="#data-collection">2. Information We Handle</a></li>
             <li><a class="toc-link" href="#permissions">3. Device Permissions</a></li>
             <li><a class="toc-link" href="#third-parties">4. Third Parties &amp; Sharing</a></li>
-            <li><a class="toc-link" href="#cloud-backup">5. Optional Cloud Backup</a></li>
+            <li><a class="toc-link" href="#cloud-backup">5. Backup &amp; Restore</a></li>
             <li><a class="toc-link" href="#data-deletion">6. Data Deletion Rights</a></li>
             <li><a class="toc-link" href="#security">7. Data Security</a></li>
             <li><a class="toc-link" href="#children">8. Children's Privacy</a></li>
@@ -504,7 +684,7 @@
             <span>🛡️</span> Privacy at a Glance
           </div>
           <div class="highlight-body">
-            <strong>Smart Budget does NOT collect, track, sell, or transmit your financial information to any external server.</strong> All transactions, credit card numbers (last 4 digits only), bank names, debts, envelopes, and income history are stored strictly in an encrypted/local SQLite database on your physical device.
+            <strong>Smart Budget does NOT collect, track, sell, or transmit your financial information to any external server.</strong> All transactions, credit card numbers (last 4 digits only), bank names, debts, envelopes, and income history are stored strictly in a local SQLite database on your physical device.
           </div>
         </div>
 
@@ -605,14 +785,15 @@
 
         <!-- 5. Optional Cloud Backup -->
         <section id="cloud-backup" class="card">
-          <h2>5. Optional Cloud Backup (Google Drive)</h2>
+          <h2>5. Backup &amp; Restore</h2>
           <p>
-            Smart Budget includes an optional backup feature to allow you to safeguard your data across app reinstalls:
+            Smart Budget includes an optional, fully offline backup feature so you can safeguard your data across phone changes and reinstalls:
           </p>
           <ul>
-            <li><strong>User-Controlled:</strong> Cloud backup is completely optional. If disabled, the app operates 100% offline.</li>
-            <li><strong>Client-Side Encryption:</strong> Before uploading, your backup file is encrypted on your device using industry-standard AES-256 with your custom passphrase.</li>
-            <li><strong>Private Storage (<code>appDataFolder</code>):</strong> Backups are saved directly into your personal Google Drive hidden app-data scope (<code>https://www.googleapis.com/auth/drive.appdata</code>). The file is completely private to your Google account and is inaccessible to other apps, third parties, or the developer.</li>
+            <li><strong>Local Backup Only:</strong> The Google Play version offers <strong>local backup only</strong>. When you tap <em>Export Local Backup</em>, the app creates a JSON file containing your data and lets you choose where to save or share it. Nothing is uploaded by the app.</li>
+            <li><strong>User-Controlled:</strong> Backups are created only when you ask for one, and restored only when you choose a backup file yourself.</li>
+            <li><strong>Keep Your Backup Safe:</strong> Backup files are not encrypted. Anyone with access to the file can read it, so store it somewhere private and delete old copies you no longer need.</li>
+            <li><strong>No Cloud Sync:</strong> The Google Play version does not offer Google Drive backup or any other cloud sync, and does not connect to Google Drive.</li>
           </ul>
         </section>
 
@@ -624,13 +805,16 @@
           </p>
           <ul>
             <li>
-              <strong>1-Tap Instant Erasure (In-App):</strong> You can permanently wipe all records at any time. Navigate to <strong>Settings ➔ Security &amp; Data ➔ Reset All Data</strong>. This immediately drops all tables and permanently destroys all records stored in the SQLite database.
+              <strong>Delete Individual Records (In-App):</strong> You can delete any transaction, subscription, card, bank account, debt, asset or savings goal at any time using its delete (🗑) button inside the app.
+            </li>
+            <li>
+              <strong>Erase All Data:</strong> To permanently erase everything at once, open your phone's <strong>Settings ➔ Apps ➔ Smart Budget ➔ Storage &amp; cache ➔ Clear storage</strong>. This permanently removes the app's database and preferences from your device.
             </li>
             <li>
               <strong>Uninstall Deletion:</strong> Because all data is stored locally in the application's private sandboxed directory, uninstalling Smart Budget from your Android device immediately purges all application data from device storage.
             </li>
             <li>
-              <strong>Cloud Backup Deletion:</strong> If you created an encrypted Google Drive backup, you can delete it directly through the app or by removing Smart Budget from your Google Account's <em>Third-party apps with account access</em> dashboard.
+              <strong>Backup Files:</strong> Local backup files you exported are saved where you chose. You can delete them from your device or storage location at any time. The developer has no copy of them.
             </li>
           </ul>
         </section>
@@ -643,8 +827,8 @@
           </p>
           <ul>
             <li><strong>Sandboxed OS Storage:</strong> The SQLite database is created in Android's private app storage (<code>/data/data/com.dravidsajin.smartbudget/</code>), which cannot be read or accessed by other installed applications.</li>
-            <li><strong>AES-256 Encryption:</strong> Database backups exported or synchronized to Google Drive are encrypted using AES-256 encryption.</li>
-            <li><strong>Biometric Lock:</strong> App launch can be restricted with biometric or device PIN authentication to prevent unauthorized physical access.</li>
+            <li><strong>No Remote Servers:</strong> Your financial data is never transmitted to the developer or any third-party server, so there is no remote database that could be breached.</li>
+            <li><strong>PIN &amp; Biometric Lock:</strong> App launch can be protected with a 4-digit PIN (with escalating lockouts after repeated wrong attempts) and optional fingerprint or face unlock, preventing unauthorized physical access.</li>
           </ul>
         </section>
 
@@ -677,7 +861,7 @@
   <!-- Footer -->
   <footer>
     <p>© 2026 Smart Budget • Dravid Sajin. All rights reserved.</p>
-    <p style="margin-top: 6px;">Application ID: <code>com.dravidsajin.smartbudget</code> • Version 3.0.0</p>
+    <p style="margin-top: 6px;">Application ID: <code>com.dravidsajin.smartbudget</code> • Version 3.0.4</p>
   </footer>
 
   <script>
@@ -699,6 +883,12 @@
     function toggleTheme() {
       const current = document.documentElement.getAttribute('data-theme') || 'dark';
       setTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    // Load the YouTube player only after the visitor clicks play (no third-party requests before that)
+    function loadVideo() {
+      const frame = document.getElementById('videoFrame');
+      frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/YQEbkqaeKJc?autoplay=1&rel=0&modestbranding=1" title="Smart Budget app video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     }
 
     // Default to system or dark
