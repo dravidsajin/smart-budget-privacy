@@ -620,8 +620,8 @@
         <span class="meta-item"><strong>Application:</strong> Smart Budget (<code>com.dravidsajin.smartbudget</code>)</span>
         <span class="meta-item"><strong>Developer:</strong> Dravid Sajin</span>
         <span class="meta-item"><strong>Effective Date:</strong> October 27, 2026</span>
-        <span class="meta-item"><strong>Last Updated:</strong> November 28, 2026</span>
-        <span class="meta-item"><strong>Version:</strong> 3.0.4</span>
+        <span class="meta-item"><strong>Last Updated:</strong> December 23, 2026</span>
+        <span class="meta-item"><strong>Version:</strong> 3.2.2</span>
       </div>
     </section>
 
@@ -737,6 +737,16 @@
                   <td>Device Local SQLite only</td>
                 </tr>
                 <tr>
+                  <td><strong>Accounts, Assets &amp; Subscriptions</strong></td>
+                  <td>Bank account names and balances you enter, assets for net worth, recurring subscriptions and bills.</td>
+                  <td>Device Local SQLite only</td>
+                </tr>
+                <tr>
+                  <td><strong>People &amp; Shared Expenses</strong></td>
+                  <td>Names you type for people you spend for or split with (e.g. "Spent for others", groups, who owes you). Only names you enter. The app does not read your contacts and never contacts these people.</td>
+                  <td>Device Local SQLite only</td>
+                </tr>
+                <tr>
                   <td><strong>Paycheck Allocations</strong></td>
                   <td>Income frequency, waterfall fixed bills, guilt-free daily safe spend.</td>
                   <td>Device Local SQLite only</td>
@@ -760,6 +770,15 @@
           <ul>
             <li>
               <strong>Biometric Authentication (<code>USE_BIOMETRIC</code> / <code>USE_FINGERPRINT</code>)</strong>: Used solely to unlock the app using your device's fingerprint or face scanner. Authentication is executed entirely by the Android OS Hardware Security Module (BiometricPrompt). <em>The app never receives, stores, or accesses your actual biometric data.</em>
+            </li>
+            <li>
+              <strong>Forgot PIN Recovery (Device Screen Lock)</strong>: If you forget your app PIN, you can verify yourself with your phone's own screen lock (fingerprint, face, or device PIN/pattern) to set a new one. This check is performed entirely by Android. The app only learns whether verification succeeded and never sees your screen lock or biometric data.
+            </li>
+            <li>
+              <strong>Home Screen Widget (Optional)</strong>: If you add the Smart Budget widget, it shows a budget summary on your home screen. The summary is generated on your device. Anyone who can see your home screen may see it, so you can remove the widget at any time.
+            </li>
+            <li>
+              <strong>Microphone &amp; Camera</strong>: Smart Budget does not record audio, use your microphone, or access your camera.
             </li>
             <li>
               <strong>Notifications (<code>POST_NOTIFICATIONS</code>)</strong>: Used exclusively to deliver locally scheduled reminders on your device (e.g., daily expense logging reminder, weekly budget review, or statement cycle wrap-up). No remote push notification servers or device tokens are used.
@@ -829,6 +848,7 @@
             <li><strong>Sandboxed OS Storage:</strong> The SQLite database is created in Android's private app storage (<code>/data/data/com.dravidsajin.smartbudget/</code>), which cannot be read or accessed by other installed applications.</li>
             <li><strong>No Remote Servers:</strong> Your financial data is never transmitted to the developer or any third-party server, so there is no remote database that could be breached.</li>
             <li><strong>PIN &amp; Biometric Lock:</strong> App launch can be protected with a 4-digit PIN (with escalating lockouts after repeated wrong attempts) and optional fingerprint or face unlock, preventing unauthorized physical access.</li>
+            <li><strong>PIN Management &amp; Recovery:</strong> You can change your PIN anytime in Settings. A forgotten PIN can only be reset after verifying with your device's screen lock, so someone without access to your phone's lock cannot reset it. If your phone has no screen lock, the only option offered is to erase all Smart Budget data on the device, so your existing records are never exposed.</li>
           </ul>
         </section>
 
@@ -861,7 +881,7 @@
   <!-- Footer -->
   <footer>
     <p>© 2026 Smart Budget • Dravid Sajin. All rights reserved.</p>
-    <p style="margin-top: 6px;">Application ID: <code>com.dravidsajin.smartbudget</code> • Version 3.0.4</p>
+    <p style="margin-top: 6px;">Application ID: <code>com.dravidsajin.smartbudget</code> • Version 3.2.2</p>
   </footer>
 
   <script>
