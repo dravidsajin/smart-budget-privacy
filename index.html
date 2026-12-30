@@ -614,14 +614,14 @@
       </div>
       <h1>Privacy Policy</h1>
       <p class="hero-subtitle">
-        Your financial data is your private property. Smart Budget is engineered with an offline-first architecture so your sensitive money records never leave your device.
+        Your financial data is your private property. Smart Budget is engineered with an offline-first architecture so your sensitive money records stay on your device unless you choose to export or share them.
       </p>
       <div class="meta-bar">
         <span class="meta-item"><strong>Application:</strong> Smart Budget (<code>com.dravidsajin.smartbudget</code>)</span>
         <span class="meta-item"><strong>Developer:</strong> Dravid Sajin</span>
         <span class="meta-item"><strong>Effective Date:</strong> October 27, 2026</span>
-        <span class="meta-item"><strong>Last Updated:</strong> December 23, 2026</span>
-        <span class="meta-item"><strong>Version:</strong> 3.2.2</span>
+        <span class="meta-item"><strong>Last Updated:</strong> December 30, 2026</span>
+        <span class="meta-item"><strong>Version:</strong> 3.2.4</span>
       </div>
     </section>
 
@@ -666,12 +666,13 @@
             <li><a class="toc-link" href="#overview">1. Core Architecture</a></li>
             <li><a class="toc-link" href="#data-collection">2. Information We Handle</a></li>
             <li><a class="toc-link" href="#permissions">3. Device Permissions</a></li>
-            <li><a class="toc-link" href="#third-parties">4. Third Parties &amp; Sharing</a></li>
+            <li><a class="toc-link" href="#third-parties">4. Third Parties &amp; Internet</a></li>
             <li><a class="toc-link" href="#cloud-backup">5. Backup &amp; Restore</a></li>
             <li><a class="toc-link" href="#data-deletion">6. Data Deletion Rights</a></li>
             <li><a class="toc-link" href="#security">7. Data Security</a></li>
             <li><a class="toc-link" href="#children">8. Children's Privacy</a></li>
-            <li><a class="toc-link" href="#contact">9. Contact &amp; Inquiries</a></li>
+            <li><a class="toc-link" href="#changes">9. Policy Changes</a></li>
+            <li><a class="toc-link" href="#contact">10. Contact &amp; Inquiries</a></li>
           </ul>
         </nav>
       </aside>
@@ -684,7 +685,7 @@
             <span>🛡️</span> Privacy at a Glance
           </div>
           <div class="highlight-body">
-            <strong>Smart Budget does NOT collect, track, sell, or transmit your financial information to any external server.</strong> All transactions, credit card numbers (last 4 digits only), bank names, debts, envelopes, and income history are stored strictly in a local SQLite database on your physical device.
+            <strong>Smart Budget does NOT collect, track, sell, or transmit your financial information to any external server.</strong> All transactions, credit card numbers (last 4 digits only), bank names, debts, envelopes, and income history are stored strictly in a local SQLite database on your physical device. The app uses the internet only for the few things listed in <a href="#internet" style="color: var(--primary);">Section 4</a>, and none of them send your financial records.
           </div>
         </div>
 
@@ -716,6 +717,11 @@
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <td><strong>Profile &amp; App PIN</strong></td>
+                  <td>The name and username you choose, monthly income, and your 4-digit app PIN. The PIN is saved only as a one-way hash, not as readable text.</td>
+                  <td>Device Local SQLite only</td>
+                </tr>
                 <tr>
                   <td><strong>Transactions &amp; Ledger</strong></td>
                   <td>Amount, date, category (e.g. Food, Fuel), payment mode, custom notes.</td>
@@ -778,20 +784,23 @@
               <strong>Home Screen Widget (Optional)</strong>: If you add the Smart Budget widget, it shows a budget summary on your home screen. The summary is generated on your device. Anyone who can see your home screen may see it, so you can remove the widget at any time.
             </li>
             <li>
-              <strong>Microphone &amp; Camera</strong>: Smart Budget does not record audio, use your microphone, or access your camera.
+              <strong>Microphone &amp; Camera</strong>: Smart Budget does not record audio, use your microphone, or access your camera. The Google Play version does not request the microphone or camera permission.
             </li>
             <li>
               <strong>Notifications (<code>POST_NOTIFICATIONS</code>)</strong>: Used exclusively to deliver locally scheduled reminders on your device (e.g., daily expense logging reminder, weekly budget review, or statement cycle wrap-up). No remote push notification servers or device tokens are used.
             </li>
             <li>
-              <strong>File Storage &amp; Export</strong>: Used when you explicitly choose to generate and export an Executive Monthly PDF Statement or a local JSON database backup file to your device's download folder.
+              <strong>File Storage &amp; Export</strong>: Used only when you choose to export a report or a local backup file, or pick a backup file to restore. You decide where each exported file is saved or shared.
+            </li>
+            <li>
+              <strong>Internet &amp; Network State (<code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>)</strong>: Used only for the connections listed in <a href="#internet" style="color: var(--primary);">Section 4</a>. Everyday budgeting works without an internet connection.
             </li>
           </ul>
         </section>
 
         <!-- 4. Third Parties & Sharing -->
         <section id="third-parties" class="card">
-          <h2>4. Third-Party Sharing, Advertising &amp; Tracking</h2>
+          <h2>4. Third Parties, Internet Use &amp; Tracking</h2>
           <p>
             We uphold a zero-monetization policy on personal user data:
           </p>
@@ -799,6 +808,15 @@
             <li><strong>No Ad Networks:</strong> Smart Budget does not contain any advertising SDKs (e.g. Google AdMob, Unity Ads, Meta Audience Network).</li>
             <li><strong>No Data Brokers:</strong> We do not sell, rent, monetize, or disclose your financial records to data brokers, financial institutions, or marketers.</li>
             <li><strong>No Third-Party Analytics:</strong> We do not use third-party user behavioral trackers (e.g. Mixpanel, Amplitude, Adjust).</li>
+          </ul>
+          <p id="internet" style="margin-top: 20px; scroll-margin-top: 90px;">
+            <strong>When the app uses the internet.</strong> The app connects to the services below only for the purposes described. We do not send them your transactions, balances, name or PIN. Like any internet service, they can see basic connection details such as your IP address, and they handle those under their own privacy policies.
+          </p>
+          <ul>
+            <li><strong>App Updates (Google Play):</strong> When you open the app, it may ask Google Play whether a newer version is available so it can show you an update prompt. If you tap <em>Update Now</em>, Google Play downloads and installs the update. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Google's Privacy Policy</a>.</li>
+            <li><strong>Exchange Rates (open.er-api.com):</strong> When you open or refresh the currency converter, the app downloads the latest public exchange rates. The amount and currencies you enter are not sent; the conversion is done on your device.</li>
+            <li><strong>PDF Reports (Google Fonts, Icons8):</strong> When you create a PDF report, the app may download a font from Google Fonts to style it, or a small icon from Icons8 if the app's own logo can't be loaded. The report itself is created on your device and its contents are not sent to either service.</li>
+            <li><strong>Links You Open:</strong> Links such as this policy open in your browser, where that website's own privacy policy applies.</li>
           </ul>
         </section>
 
@@ -809,7 +827,7 @@
             Smart Budget includes an optional, fully offline backup feature so you can safeguard your data across phone changes and reinstalls:
           </p>
           <ul>
-            <li><strong>Local Backup Only:</strong> The Google Play version offers <strong>local backup only</strong>. When you tap <em>Export Local Backup</em>, the app creates a JSON file containing your data and lets you choose where to save or share it. Nothing is uploaded by the app.</li>
+            <li><strong>Local Backup Only:</strong> The Google Play version offers <strong>local backup only</strong>. When you tap <em>Export Local Backup</em>, the app creates a JSON file containing your data, including your profile and hashed app PIN, and lets you choose where to save or share it. Nothing is uploaded by the app.</li>
             <li><strong>User-Controlled:</strong> Backups are created only when you ask for one, and restored only when you choose a backup file yourself.</li>
             <li><strong>Keep Your Backup Safe:</strong> Backup files are not encrypted. Anyone with access to the file can read it, so store it somewhere private and delete old copies you no longer need.</li>
             <li><strong>No Cloud Sync:</strong> The Google Play version does not offer Google Drive backup or any other cloud sync, and does not connect to Google Drive.</li>
@@ -833,7 +851,7 @@
               <strong>Uninstall Deletion:</strong> Because all data is stored locally in the application's private sandboxed directory, uninstalling Smart Budget from your Android device immediately purges all application data from device storage.
             </li>
             <li>
-              <strong>Backup Files:</strong> Local backup files you exported are saved where you chose. You can delete them from your device or storage location at any time. The developer has no copy of them.
+              <strong>Backups &amp; Reports:</strong> Backup files and reports you exported are saved where you chose. You can delete them from your device or storage location at any time. The developer has no copy of them.
             </li>
           </ul>
         </section>
@@ -860,9 +878,20 @@
           </p>
         </section>
 
-        <!-- 9. Contact -->
+        <!-- Changes -->
+        <section id="changes" class="card">
+          <h2>9. Changes to This Policy</h2>
+          <p>
+            We update this policy when the app changes how it handles data. The latest version is always on this page, with the date shown at the top.
+          </p>
+          <ul>
+            <li><strong>December 30, 2026 (version 3.2.4):</strong> Added the Google Play update check, listed every internet connection the app makes, added profile and PIN details, and clarified that microphone and camera permissions are not requested.</li>
+          </ul>
+        </section>
+
+        <!-- 10. Contact -->
         <section id="contact" class="card">
-          <h2>9. Contact Information &amp; Inquiries</h2>
+          <h2>10. Contact Information &amp; Inquiries</h2>
           <p>
             If you have any questions, suggestions, or concerns regarding this Privacy Policy or the security of the application, please contact the developer directly:
           </p>
@@ -881,7 +910,7 @@
   <!-- Footer -->
   <footer>
     <p>© 2026 Smart Budget • Dravid Sajin. All rights reserved.</p>
-    <p style="margin-top: 6px;">Application ID: <code>com.dravidsajin.smartbudget</code> • Version 3.2.2</p>
+    <p style="margin-top: 6px;">Application ID: <code>com.dravidsajin.smartbudget</code> • Version 3.2.4</p>
   </footer>
 
   <script>
